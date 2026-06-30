@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.ClientFichePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="32" ColumnSpacing="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Coordonnées -->
+        <ScrollViewer Grid.Column="0">
+            <StackPanel Spacing="10">
+                <Button Click="OnBackClick" Content="← Retour à la liste" />
+                <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Name="NumeroText" FontFamily="Consolas" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <TextBlock Text="Coordonnées" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Padding="16" CornerRadius="6"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Adresse" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="AdresseText" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Complément" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="ComplementText" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="Code postal" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="CpText" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Text="Ville" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="VilleText" />
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Pays" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="PaysText" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Identification" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Padding="16" CornerRadius="6"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="SIRET" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="SiretText" FontFamily="Consolas" />
+                        </StackPanel>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Code APE" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="ApeText" FontFamily="Consolas" />
+                        </StackPanel>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Identifiant TVA" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="TvaText" FontFamily="Consolas" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Carte Waze + itinéraire -->
+        <Grid Grid.Column="1" RowSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Localisation" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Grid.Row="1" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Grid>
+                    <controls:WebView2 x:Name="MapView" />
+                    <TextBlock x:Name="MapPlaceholder" Visibility="Collapsed" Margin="16"
+                               TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </Border>
+            <Button x:Name="ItineraireButton" Grid.Row="2" Click="OnItineraireClick"
+                    Content="Itinéraire avec Waze" HorizontalAlignment="Stretch"
+                    Style="{StaticResource AccentButtonStyle}" />
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Sage100_Integration_App.Dialogs.AddBaseDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Ajouter une base Sage"
+    PrimaryButtonText="Enregistrer"
+    CloseButtonText="Annuler"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnPrimaryClick"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Spacing="10" MinWidth="460">
+            <TextBox x:Name="LabelBox" Header="Libellé" PlaceholderText="Ex. Bijou" />
+            <TextBox x:Name="ComptableBox" Header="Base comptable (.mae ou nom)"
+                     PlaceholderText="C:\Users\Public\Documents\Sage\...\BIJOU.MAE" />
+            <TextBox x:Name="CommercialeBox" Header="Base commerciale (.gcm ou nom) — optionnel"
+                     PlaceholderText="...\BIJOU.GCM" />
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ServerBox" Grid.Column="0" Header="Serveur SQL" PlaceholderText="(local)\SAGE" />
+                <TextBox x:Name="DatabaseBox" Grid.Column="1" Header="Base SQL" PlaceholderText="BIJOU" />
+            </Grid>
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="UserBox" Grid.Column="0" Header="Utilisateur Sage" Text="&lt;Administrateur&gt;" />
+                <PasswordBox x:Name="PwdBox" Grid.Column="1" Header="Mot de passe" />
+            </Grid>
+            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                       Text="Si le serveur et la base SQL sont renseignés, la raison sociale (P_DOSSIER.D_RaisonSoc) est lue automatiquement." />
+            <InfoBar x:Name="ErrorBar" IsClosable="False" IsOpen="False" Severity="Error" />
+            <ProgressRing x:Name="Busy" IsActive="False" Width="22" Height="22" HorizontalAlignment="Left" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

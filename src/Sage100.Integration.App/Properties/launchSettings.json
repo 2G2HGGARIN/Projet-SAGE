@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Sage100.Integration.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Sage100.Integration.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

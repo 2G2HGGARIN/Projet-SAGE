@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet workload *)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet build *)",
+      "Bash(SK=\"C:/Users/GAETAN/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/469ee94e-d7a1-4879-a995-6bf22d119ed3/81281b26-dee7-4246-9135-5e2905cc28fe/skills/sage100-objets-metiers\"; echo \"=== Factory references \\(cial\\) ===\"; grep -niE \"FactoryArticle|FactoryClient|CreateArticle|\\\\.Create\\\\\\(\\\\\\)|AddNew|FactoryTiers\" \"$SK/references/09-interfaces-commerciale-cial.md\" | head -20; echo \"=== Article create example in 04 ===\"; grep -niE \"FactoryArticle|Article\\\\.|\\\\.Write\\\\\\(\\\\\\)|AR_Ref\" \"$SK/references/04-objets-collections.md\" | head -20)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet tool *)",
+      "Bash(~/.dotnet/tools/dotnet-ef --version)",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet publish *)",
+      "Bash([ -d \"$SK\" ])",
+      "Bash(awk '{print $6, $7}')",
+      "Bash(awk '{print \"exe:\", $6}')",
+      "Bash(awk '{print \"publish exe:\", $6}')"
+    ]
+  }
+}

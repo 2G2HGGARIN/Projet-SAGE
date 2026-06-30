@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net10.0-windows + x86 : héberge l'ActiveX 32 bits Objets100c.dll en process. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Platforms>x86</Platforms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sage100.Integration.Contracts\Sage100.Integration.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="sage.progids.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

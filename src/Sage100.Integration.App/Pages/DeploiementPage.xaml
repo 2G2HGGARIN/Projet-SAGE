@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.DeploiementPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="32">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Spacing="14">
+            <TextBlock Text="Déploiement de la solution" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                     Message="Mode opératoire réservé au SUPERADMIN." />
+
+            <TextBlock Text="1. Prérequis du poste cible" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <TextBlock TextWrapping="Wrap" Text="• Windows 32 ou 64 bits (l'application est en x86, compatible avec les deux)." />
+                <TextBlock TextWrapping="Wrap" Text="• Sage 100 installé avec l'ActiveX Objets100c.dll enregistré (pour l'écriture)." />
+                <TextBlock TextWrapping="Wrap" Text="• Une base SQL pour l'application : SQL Server LocalDB / Express (mode Local) OU une instance SQL accessible (mode Centralisé)." />
+            </StackPanel>
+
+            <TextBlock Text="2. Préparer le paquet (sur le poste de build)" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock TextWrapping="Wrap" Text="Générer une version autonome (aucun SDK requis sur le poste cible) :" />
+            <Border Padding="12" CornerRadius="6" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
+                <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"
+                           Text="dotnet publish src\Sage100.Integration.App -c Release -p:Platform=x86 -r win-x86 --self-contained true -p:WindowsAppSDKSelfContained=true" />
+            </Border>
+            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Text="Le dossier produit se trouve sous bin\Release\...\win-x86\publish\." />
+
+            <TextBlock Text="3. Installer sur le poste cible" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <TextBlock TextWrapping="Wrap" Text="• Copier le dossier publish\ sur le poste (chemin simple recommandé, sans accents/espaces)." />
+                <TextBlock TextWrapping="Wrap" Text="• Lancer Sage100.Integration.App.exe." />
+            </StackPanel>
+
+            <TextBlock Text="4. Premier lancement" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="4">
+                <TextBlock TextWrapping="Wrap" Text="• Choisir le mode : Local (base sur le poste, un journal par utilisateur) ou Centralisé (instance SQL partagée, audit consolidé)." />
+                <TextBlock TextWrapping="Wrap" Text="• En mode Centralisé : saisir l'instance (SERVEUR\INSTANCE) ; le compte de connexion doit pouvoir créer une base (rôle dbcreator/sysadmin)." />
+                <TextBlock TextWrapping="Wrap" Text="• Définir le mot de passe du compte SUPERADMIN. Un compte Admin est créé (mot de passe « Admin », à changer)." />
+                <TextBlock TextWrapping="Wrap" Text="• La base applicative (Sage100Integration) et son schéma sont créés automatiquement." />
+            </StackPanel>
+
+            <TextBlock Text="5. Vérification" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock TextWrapping="Wrap" Text="Se connecter, puis ouvrir une base Sage (onglet Import › Connexion). Le diagnostic confirme l'exécution en 32 bits et la disponibilité des Objets Métiers." />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

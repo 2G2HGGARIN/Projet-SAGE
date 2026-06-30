@@ -1,0 +1,5 @@
+{
+  "_comment": "ProgID COM des Objets Métiers pour la liaison tardive. Valeurs confirmées sur poste Sage v12 (registre WOW6432Node) et conformes à la doc Sage (CreateObject(\"Objets100c.Cpta.Stream.1\")). Ce sont les classes 'Stream' qui servent de point d'entrée Application (.Name/.Open/.Loggable/.CptaApplication).",
+  "comptableProgId": "Objets100c.Cpta.Stream.1",
+  "commercialeProgId": "Objets100c.Cial.Stream.1"
+}

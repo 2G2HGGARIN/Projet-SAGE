@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.ClientsListPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:c="using:Sage100.Integration.Contracts"
+    mc:Ignorable="d">
+
+    <Grid Padding="32" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Clients" Style="{StaticResource TitleTextBlockStyle}" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Bottom">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Base" />
+                <ComboBox x:Name="BaseCombo" MinWidth="220" DisplayMemberPath="Label" SelectionChanged="OnBaseChanged" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Affichage" />
+                <ComboBox x:Name="ViewCombo" MinWidth="120" SelectionChanged="OnViewChanged">
+                    <ComboBoxItem Content="Liste" IsSelected="True" />
+                    <ComboBoxItem Content="Cartes" />
+                </ComboBox>
+            </StackPanel>
+            <ProgressRing x:Name="Busy" IsActive="False" Width="24" Height="24" VerticalAlignment="Bottom" />
+            <TextBlock x:Name="CountText" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <!-- Vue liste -->
+            <ListView x:Name="ListViewMode" IsItemClickEnabled="True" ItemClick="OnClientClick"
+                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="c:SageClient">
+                        <Grid Padding="4,8" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.5*" />
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{x:Bind Numero}" FontFamily="Consolas" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind Intitule}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="2" Text="{x:Bind Ville}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Vue cartes -->
+            <GridView x:Name="CardViewMode" Visibility="Collapsed" IsItemClickEnabled="True" ItemClick="OnClientClick">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="c:SageClient">
+                        <Border Width="240" Height="120" Margin="6" Padding="14" CornerRadius="8"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Bind Intitule}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind Numero}" FontFamily="Consolas" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Text="{x:Bind Ville}" FontSize="13" />
+                                <TextBlock Text="{x:Bind CodePostal}" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <InfoBar x:Name="StatusBar" VerticalAlignment="Top" IsClosable="False" IsOpen="False" />
+        </Grid>
+    </Grid>
+</Page>

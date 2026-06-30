@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.MappingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Sage100_Integration_App.ViewModels"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate x:Key="MappingRowTemplate" x:DataType="vm:MappingRowViewModel">
+            <Grid ColumnSpacing="8" Padding="0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1.3*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="1.5*" />
+                </Grid.ColumnDefinitions>
+                <TextBox
+                    Grid.Column="0"
+                    PlaceholderText="Propriété Sage (ex. AR_Ref)"
+                    Text="{x:Bind SageProperty, Mode=TwoWay}" />
+                <ComboBox
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{x:Bind AvailableColumns}"
+                    PlaceholderText="Colonne source"
+                    SelectedItem="{x:Bind SourceColumn, Mode=TwoWay}" />
+                <ComboBox
+                    Grid.Column="2"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{x:Bind ValueTypes}"
+                    SelectedItem="{x:Bind ValueType, Mode=TwoWay}" />
+                <CheckBox
+                    Grid.Column="3"
+                    Content="Requis"
+                    IsChecked="{x:Bind Required, Mode=TwoWay}" />
+                <TextBox
+                    Grid.Column="4"
+                    PlaceholderText="Valeur par défaut"
+                    Text="{x:Bind DefaultValue, Mode=TwoWay}" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Padding="32" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Mapping colonnes ↔ propriétés Sage" Style="{StaticResource TitleTextBlockStyle}" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Bottom">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Domaine" />
+                <ComboBox x:Name="DomainCombo" MinWidth="220" SelectionChanged="OnDomainChanged" />
+            </StackPanel>
+            <StackPanel x:Name="DocKeyPanel" Spacing="4" Visibility="Collapsed">
+                <TextBlock Text="Colonne clé du document" />
+                <ComboBox x:Name="DocKeyCombo" MinWidth="220" />
+            </StackPanel>
+            <TextBlock x:Name="SourceInfo" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <TextBlock x:Name="HeaderLabel" Text="Champs de l'objet" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Button Content="Ajouter un champ" Click="OnAddHeaderRow" />
+            <Button Content="Pré-remplir depuis les colonnes" Click="OnAutofill" />
+        </StackPanel>
+
+        <ListView
+            x:Name="HeaderList"
+            Grid.Row="3"
+            ItemTemplate="{StaticResource MappingRowTemplate}"
+            SelectionMode="None"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="6" />
+
+        <StackPanel x:Name="LinePanel" Grid.Row="4" Spacing="8" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Champs des lignes (documents)" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <Button Content="Ajouter un champ de ligne" Click="OnAddLineRow" />
+            </StackPanel>
+            <ListView
+                x:Name="LineList"
+                Height="180"
+                ItemTemplate="{StaticResource MappingRowTemplate}"
+                SelectionMode="None"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="6" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="12">
+            <Button Content="Valider le mapping (aperçu)" Click="OnBuildClick" Style="{StaticResource AccentButtonStyle}" />
+            <TextBlock x:Name="BuildSummary" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="Sage100_Integration_App.Windows.SetupWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Configuration initiale"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <ScrollViewer Padding="40">
+        <StackPanel MaxWidth="620" HorizontalAlignment="Center" Spacing="14">
+            <TextBlock Text="Configuration initiale de l'outil" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextWrapping="Wrap"
+                Text="Choisissez comment installer la base de l'outil. Ce choix est mémorisé sur ce poste et reste modifiable ultérieurement." />
+
+            <TextBlock Margin="0,8,0,0" Text="Mode de déploiement" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <RadioButton x:Name="LocalRadio" GroupName="mode" IsChecked="True" Checked="OnModeChanged"
+                         Content="Local (autonome) — base locale au poste, un journal par utilisateur" />
+            <RadioButton x:Name="CentralRadio" GroupName="mode" Checked="OnModeChanged"
+                         Content="Centralisé — base partagée sur une instance SQL, audit consolidé" />
+
+            <StackPanel x:Name="CentralPanel" Spacing="8" Visibility="Collapsed"
+                        Padding="12" CornerRadius="6"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <TextBlock Text="Instance SQL (serveur\instance)" />
+                <TextBox x:Name="ServerBox" PlaceholderText="SRV-SQL\SAGE" />
+                <CheckBox x:Name="IntegratedCheck" Content="Authentification Windows intégrée" IsChecked="True" Checked="OnAuthChanged" Unchecked="OnAuthChanged" />
+                <StackPanel x:Name="SqlLoginPanel" Spacing="8" Visibility="Collapsed">
+                    <TextBox x:Name="SqlUserBox" PlaceholderText="Login SQL" />
+                    <PasswordBox x:Name="SqlPwdBox" PlaceholderText="Mot de passe SQL" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Margin="0,8,0,0" Text="Compte SUPERADMIN" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                       Text="Ce compte a tous les droits, y compris la consultation du référentiel Sage. Un compte « Admin » sera aussi créé (mot de passe par défaut « Admin », à changer à la 1re connexion)." />
+            <TextBox x:Name="SuperUserBox" Header="Identifiant" Text="superadmin" />
+            <PasswordBox x:Name="SuperPwdBox" Header="Mot de passe" />
+            <PasswordBox x:Name="SuperPwdConfirmBox" Header="Confirmer le mot de passe" />
+
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+                <Button x:Name="CreateButton" Click="OnCreateClick" Content="Créer la base et continuer" Style="{StaticResource AccentButtonStyle}" />
+                <ProgressRing x:Name="Busy" IsActive="False" Width="24" Height="24" />
+            </StackPanel>
+
+            <InfoBar x:Name="StatusBar" IsClosable="False" IsOpen="False" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

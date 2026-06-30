@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.ReferentielPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="32">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Spacing="14">
+            <TextBlock Text="Référentiel Sage (Objets Métiers)" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                     Message="Section réservée au compte SUPERADMIN." />
+
+            <TextBlock Text="Préfixes de champs et objets" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Padding="16" CornerRadius="6"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="6">
+                    <TextBlock FontFamily="Consolas" Text="AR_ → Article (IBOArticle3, FactoryArticle)" />
+                    <TextBlock FontFamily="Consolas" Text="CT_ → Tiers / Client (IBOTiers3 / IBOClient3)" />
+                    <TextBlock FontFamily="Consolas" Text="DO_ → Document en-tête · DL_ → Ligne de document" />
+                    <TextBlock FontFamily="Consolas" Text="EC_ → Écriture comptable · CG_ → Compte général" />
+                    <TextBlock FontFamily="Consolas" Text="P_DOSSIER.D_RaisonSoc → Raison sociale de la base" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Points d'entrée" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="6">
+                <TextBlock TextWrapping="Wrap" Text="• BSCPTAApplication100c → base comptable (.mae)." />
+                <TextBlock TextWrapping="Wrap" Text="• BSCIALApplication100c → base commerciale (.gcm), exige sa comptable liée (CptaApplication) ouverte." />
+                <TextBlock TextWrapping="Wrap" Text="• Schéma : Application → Factory (FactoryArticle…) → Create()/ReadReference() → propriétés XX_* → Write()." />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

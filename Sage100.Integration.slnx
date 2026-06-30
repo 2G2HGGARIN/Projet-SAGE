@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sage100.Integration.App/Sage100.Integration.App.csproj">
+      <Platform Project="x86" />
+    </Project>
+    <Project Path="src/Sage100.Integration.Contracts/Sage100.Integration.Contracts.csproj" />
+    <Project Path="src/Sage100.Integration.Core/Sage100.Integration.Core.csproj" />
+    <Project Path="src/Sage100.Integration.Data/Sage100.Integration.Data.csproj" />
+    <Project Path="src/Sage100.Integration.ObjetsMetiers/Sage100.Integration.ObjetsMetiers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sage100.Integration.Core.Tests/Sage100.Integration.Core.Tests.csproj" />
+  </Folder>
+</Solution>

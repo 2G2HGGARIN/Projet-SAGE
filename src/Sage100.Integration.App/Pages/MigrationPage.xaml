@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Sage100_Integration_App.Pages.MigrationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="32">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Spacing="14">
+            <TextBlock Text="Migration (serveur à serveur)" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                     Message="Procédure réservée au SUPERADMIN." />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Déplacer la solution d'un serveur à un autre sans tout réinstaller : il suffit de récupérer la configuration ci-dessous." />
+
+            <TextBlock Text="Ce qui contient la configuration (à sauvegarder)" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Padding="16" CornerRadius="6"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="1. La base applicative « Sage100Integration »" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Text="Contient TOUT : comptes &amp; droits, registre des bases Sage, journaux d'audit, configuration de messagerie. C'est l'élément principal à sauvegarder (sauvegarde SQL .bak)." />
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="2. Le fichier de configuration local de chaque poste" />
+                    <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True"
+                               Text="%LOCALAPPDATA%\Sage100.Integration\deployment.json" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Text="Indique où se trouve la base applicative (mode + instance). À ajuster après migration pour pointer le nouveau serveur." />
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="3. sage.progids.json (à côté de l'exécutable)" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Text="Uniquement si les ProgID des Objets Métiers y ont été personnalisés." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Procédure (mode Centralisé)" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <StackPanel Spacing="6">
+                <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"
+                           Text="-- 1. Sur l'ancien serveur SQL :&#x0a;BACKUP DATABASE Sage100Integration TO DISK='C:\Temp\Sage100Integration.bak'" />
+                <TextBlock TextWrapping="Wrap" Text="2. Copier le .bak vers le nouveau serveur." />
+                <TextBlock FontFamily="Consolas" IsTextSelectionEnabled="True" TextWrapping="Wrap"
+                           Text="-- 3. Sur le nouveau serveur SQL :&#x0a;RESTORE DATABASE Sage100Integration FROM DISK='...\Sage100Integration.bak'" />
+                <TextBlock TextWrapping="Wrap" Text="4. Sur chaque poste : éditer deployment.json → mettre la nouvelle instance dans « Server »." />
+                <TextBlock TextWrapping="Wrap" Text="5. Relancer l'application : le schéma est vérifié automatiquement (aucune réinstallation), puis connexion normale." />
+            </StackPanel>
+
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Success"
+                     Message="Le registre des bases Sage est restauré avec la base applicative : il pointe toujours ses propres instances, indépendantes du serveur applicatif." />
+
+            <TextBlock Text="Cas du mode Local" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="En mode Local, la base est sur le poste (LocalDB/Express). Pour migrer, sauvegardez aussi cette base (BACKUP DATABASE Sage100Integration) puis restaurez-la sur le nouveau poste, et conservez deployment.json." />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
